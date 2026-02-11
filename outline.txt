@@ -1,0 +1,55 @@
+Steps
+
+1. Generating new hash table
+
+Scan folder, then files in folder
+Create hash for file and then save to json
+
+Search through folder
+
+https://www.w3schools.com/PYTHON/python_json.asp
+https://docs.python.org/3/library/pathlib.html
+
+for given directory search through contents 
+    if is file path.is_file()
+    give relative path path.relative_to?
+    call create hash
+    write to json
+
+2. Get hash function
+
+sha256
+
+as chunk of 8192 bytes not sure if necessary for small files but seems to be best practice
+update with chunk
+
+while chunk := file.read(8192):
+            hash_func.update(chunk)
+
+https://docs.python.org/3/library/hashlib.html
+
+3. Verify hashes
+
+probably longest function
+
+get path to hash files
+handle bad inputs
+make sure file still exists
+if hash file empty print
+
+
+
+list changes
+
+main
+
+bunch of print statements and inputs
+
+if 1 generate hash
+
+if 2 verify hash
+
+0 exit
+
+
+    
