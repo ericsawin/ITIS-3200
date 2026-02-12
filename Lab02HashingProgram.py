@@ -39,6 +39,7 @@ def hash_generate():
 
 def verify_hashes():
     json_file = input("Enter path to hashes JSON file: ")
+    inputted_dir = input("Enter path to directory (should be same as before)")
     if not json_file or not Path(json_file).is_file():
         print("File not found.")
         return
@@ -50,6 +51,7 @@ def verify_hashes():
         print("Error reading JSON file.")
         return
 
+    print("Verifying files...\n")
 
     ok = 0
     changed = []
@@ -57,18 +59,23 @@ def verify_hashes():
     new_files = []
     errors = []
 
+    # Get current directory from the first stored path (assumption: all in same root)
     if not stored_hashes:
         print("No files in hash file.")
         return
 
     root_dir = Path(list(stored_hashes.keys())[0]).parent
-    while root_dir.parent != root_dir:
+    while root_dir.parent != root_dir:  # go up until we can't
         root_dir = root_dir.parent
         if any(root_dir in Path(p).parents for p in stored_hashes):
             break
 
+    # Check current files
+    root_dir = Path(inputted_dir)
+
     current_files = set()
-    for path in Path(root_dir).rglob("*"):
+    
+    for path in root_dir.rglob("*"):
         if path.is_file():
             rel_path = str(path.relative_to(root_dir)).replace("\\", "/")
             current_files.add(rel_path)
@@ -85,9 +92,24 @@ def verify_hashes():
             else:
                 new_files.append(rel_path)
 
-    #for rel_path in stored_hashes:
-        #if rel_path not in current_files:
-            #missing.append(rel_path)
+    # Check for missing files
+    for rel_path in stored_hashes:
+        if rel_path not in current_files:
+            missing.append(rel_path)
+
+    # Summary
+    print("Verification results:")
+    print(f"✓ Unchanged: {ok}")
+    print(f"✗ Changed:   {len(changed)}")
+    if changed:
+        print("  " + ", ".join(changed[:5]) + (" ..." if len(changed) > 5 else ""))
+    print(f"? Missing:   {len(missing)}")
+    if missing:
+        print("  " + ", ".join(missing[:5]) + (" ..." if len(missing) > 5 else ""))
+    print(f"+ New files: {len(new_files)}")
+    if new_files:
+        print("  " + ", ".join(new_files[:5]) + (" ..." if len(new_files) > 5 else ""))
+    print(f"Errors:      {len(errors)}")
 
 def main():
     while True:
