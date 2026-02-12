@@ -45,6 +45,9 @@ main
 
 bunch of print statements and inputs
 
+Used grok to help fix an issue where the program was verifying the wrong directory.
+https://grok.com/share/c2hhcmQtMw_f38a32be-2f00-4dad-824a-110936bca3ff
+
 if 1 generate hash
 
 if 2 verify hash

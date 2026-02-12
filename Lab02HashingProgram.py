@@ -74,7 +74,7 @@ def verify_hashes():
     root_dir = Path(inputted_dir)
 
     current_files = set()
-    
+    # I used grok to help me with directory navigating issues, check outline for conversartion link
     for path in root_dir.rglob("*"):
         if path.is_file():
             rel_path = str(path.relative_to(root_dir)).replace("\\", "/")
